@@ -91,16 +91,16 @@ Single `main.ts` entry — NO `pre.ts` / `post.ts`. The action runs one Effect p
 
 ## Technical Stack
 
-- **Effect v4** (`effect@4.1.7`, `catalog:effected`) for typed errors, dependency injection, and service composition. The `effected` catalog (the Effect family served at one exact version, the build toolchain, and every `@effected/*` package; the plugin's overrides pin only the kit's own edges, not the whole graph) is supplied by the `@effected/pnpm-plugin-effected` config dependency in `pnpm-workspace.yaml`, not by a `catalogs:` block in this repo. Never hand-edit those ranges; bump the plugin.
-- **`@effected/github-actions` 0.38.x** (`catalog:effected`) — the runner: `Action.run`, `ActionRuntime.layer`, `ActionInput.*`, `ActionOutputs`, `ActionLogger`, `GitHubMarkdown`. `ActionRuntime.layer` also provides the Effect 4.1 crypto services (`Digest`, `Mac`, `SecureRandom`, `Signature`) from `NodeCrypto`. Each service ships its own `makeTest`/`layerTest`; there is no separate testing subpath.
-- **`@effected/github` 0.34.x** (`catalog:effected`) — the GitHub API: `GitHubClient`, `PullRequest`, `Repo`, and one `GitHubError` carrying a `kind` discriminant.
-- **`effected action build`** from `@effected/plugin` (`catalog:effected`), rolldown-based, configured by the `[action]` tables in `effected.toml`. It validates `action.yml` and import-checks the bundle as part of the build; there is no separate validate step. `tsconfig.json` extends `@effected/plugin/tsconfig/action.json`. `@savvy-web/github-action-builder` is deprecated and gone.
+- **Effect v4** (`effect@4.2.0`, `catalog:effected`) for typed errors, dependency injection, and service composition. The `effected` catalog (the Effect family served at one exact version, the build toolchain, and every `@effected/*` package; the plugin's overrides pin only the kit's own edges, not the whole graph) is supplied by the `@effected/pnpm-plugin-effected` config dependency in `pnpm-workspace.yaml`, not by a `catalogs:` block in this repo. Never hand-edit those ranges; bump the plugin.
+- **`@effected/github-actions` 0.39.x** (`catalog:effected`) — the runner: `Action.run`, `ActionRuntime.layer`, `ActionInput.*`, `ActionOutputs`, `ActionLogger`, `GitHubMarkdown`. `ActionRuntime.layer` also provides the Effect crypto services (`Digest`, `Mac`, `SecureRandom`, `Signature`) from `NodeCrypto`. Each service ships its own `makeTest`/`layerTest`; there is no separate testing subpath.
+- **`@effected/github` 0.36.x** (`catalog:effected`) — the GitHub API: `GitHubClient`, `PullRequest`, `Repo`, and one `GitHubError` carrying a `kind` discriminant.
+- **`effected action build`** from `@effected/plugin` (`catalog:effected`), rolldown-based, configured by the `[action]` tables in `effected.toml`. It validates `action.yml` and import-checks the bundle as part of the build; there is no separate validate step. `tsconfig.json` extends `@effected/plugin/tsconfig/action.json` then the Effect language-service rule profile `@effected/plugin/tsconfig/effect.json`. `@savvy-web/github-action-builder` is deprecated and gone.
 - **`@effect/platform-node`** at `catalog:effected` — a required peer of `@effected/github-actions`, composed by `ActionRuntime.layer` rather than wired by hand. `FileSystem` imports from `effect` core.
 - **`@savvy-web/silk` ^5.0.0** release toolchain (changesets v3 engine), with `@savvy-web/pnpm-plugin-silk` as the second config dependency. Silk takes its toolchain (`typescript`, `tsx`, `@types/node`) from the effected plugin's catalogs, not its own.
 - **pnpm 12.24.0**, **Node 26.13.1** (`devEngines.runtime`); the action itself bundles to `runs.using: node24` (the latest supported by GitHub Actions runners today).
 - **Biome 2.6.6** with strict rules.
 - **Vitest** with Effect test layers.
-- **Type checking:** `tsc --noEmit` from **TypeScript 7** (the native compiler; the `tsgo` preview binary graduated into `typescript@7`'s `tsc` and is no longer installed).
+- **Type checking:** `effect-tsgo tsc --noEmit` — **TypeScript 7** (the native compiler) wrapped by `@effect/tsgo`, the Effect language service, so Effect rules (e.g. `floatingEffect` in `src/`) fail the typecheck. `@effect/tsgo` and `typescript` come from `catalog:effected` as an exact pair. Never run `effect-tsgo patch` or `effect-tsgo setup` under pnpm.
 - **Direct dependencies:** Zero `@actions/*` packages — all GitHub Actions integration comes from `@effected/github-actions` and `@effected/github`.
 
 ## Build & Development Commands
@@ -126,9 +126,9 @@ pnpm lint                    # Check only
 pnpm lint:fix                # Apply safe fixes
 pnpm lint:fix:unsafe         # Apply all fixes
 
-# Type checking (TypeScript 7 native tsc; there is no tsgo binary)
+# Type checking (TypeScript 7 + the Effect language service)
 pnpm typecheck               # Via turbo
-pnpm exec tsc --noEmit       # Direct
+pnpm exec effect-tsgo tsc --noEmit  # Direct
 
 # Markdown linting
 pnpm lint:md                 # Check only
