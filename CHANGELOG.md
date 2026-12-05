@@ -1,5 +1,26 @@
 # @savvy-web/workflow-control-action
 
+## 1.3.50
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/github | dependency | updated | ^0.36.0 | ^0.38.0 |
+| @effected/github-actions | dependency | updated | ^0.39.0 | ^0.40.1 |
+
+[#510][#510]
+
+### Maintenance
+
+- Ports `AppLayer` to `@effected/github` 0.38, whose GitHub layers send requests through Effect's `HttpClient`. The layer now declares that requirement, and `ActionRuntime.layer` supplies it, so the action's inputs, outputs and behavior are unchanged [#510][#510]
+
+### Thanks
+
+Thanks to [@spencerbeggs](https://github.com/spencerbeggs) for their contributions!
+
+[#510]: https://github.com/savvy-web/silk-router-action/pull/510
+
 ## 1.3.49
 
 ### Dependencies
