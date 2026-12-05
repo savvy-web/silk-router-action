@@ -1,3 +1,6 @@
+/**
+ * @module-tag int
+ */
 import type { PullRequestInfo } from "@effected/github";
 import { PullRequest, Repo, RepoRef } from "@effected/github";
 import { ActionInput, ActionLogger, ActionOutputs } from "@effected/github-actions";
