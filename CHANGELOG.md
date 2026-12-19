@@ -1,5 +1,22 @@
 # @savvy-web/workflow-control-action
 
+## 1.3.55
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/github | dependency | updated | ^0.38.0 | ^0.40.1 |
+| @effected/github-actions | dependency | updated | ^0.43.0 | ^0.46.3 |
+
+[#531][#531]
+
+### Thanks
+
+Thanks to [@savvy-web-bot](https://github.com/apps/savvy-web-bot) for their contributions!
+
+[#531]: https://github.com/savvy-web/silk-router-action/pull/531
+
 ## 1.3.54
 
 ### Dependencies
